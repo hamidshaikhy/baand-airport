@@ -1,0 +1,29 @@
+{
+  "name": "baand",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Baand, a live control room for a fictional island airport.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "test": "node --experimental-strip-types --no-warnings --test src/lib/sim/sim.test.ts",
+    "export": "node scripts/export.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/vazirmatn": "^5.3.1",
+    "@fontsource/b612": "^5.3.1",
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "zustand": "^5.1.1"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.0.0",
+    "typescript": "~5.9.0"
+  },
+  "engines": { "node": ">=20.9" }
+}
