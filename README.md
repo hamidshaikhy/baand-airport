@@ -1,90 +1,284 @@
-# Baand
+<div align="center">
 
-A live control room for Morvarid (مروارید, "pearl"), a fictional island airport. 22 gates, two runways and about 270 aircraft a day. Drag a
-flight to another gate, send fog over the north runway, and replay the whole day.
+<img src="docs/brand/baand-mark.svg" alt="نشان باند: هواپیمای تیره روی زمینهٔ زرد" width="96" />
 
-`Baand` (باند) is Persian for runway. The airport, the airlines and the flights are invented.
+# BAAND · باند، اتاق کنترل فرودگاه مروارید
 
-## Run it
+**مه یک باند را می‌بندد و هواپیماها بی‌جا می‌مانند؛ شما می‌گویید هر کدام کجا پارک کند.**
 
-Needs Node.js 20.9 or newer.
+![Next.js](https://img.shields.io/badge/Next.js-16-16191b?logo=nextdotjs&logoColor=white)
+![React](https://img.shields.io/badge/React-19-16191b?logo=react&logoColor=61dafb)
+![TypeScript](https://img.shields.io/badge/TypeScript-5.9-16191b?logo=typescript&logoColor=3178c6)
+![Zustand](https://img.shields.io/badge/Zustand-5-16191b)
+![Canvas](https://img.shields.io/badge/Map-Canvas_2D-16191b)
+![Blender](https://img.shields.io/badge/Renders-Blender-16191b?logo=blender&logoColor=f5792a)
+![Tests](https://img.shields.io/badge/Tests-16_passing-3ddc84)
+![Languages](https://img.shields.io/badge/%D9%81%D8%A7%D8%B1%D8%B3%DB%8C_%C2%B7_English-RTL-ffc414)
 
-```bash
-npm install
-npm run dev        # http://localhost:3000
-```
+[نمایش تصویری](#gallery) · [یک بعدازظهر مه‌آلود](#fog) · [یک روز کامل](#day) · [فرودگاه](#airport) · [امکانات](#features) · [شروع سریع](#getting-started) · [معماری](#architecture) · [English](README.en.md)
 
-| Command | What it does |
+[![باند: هواپیمای رم جا ندارد و جاهای خالی روی نقشه، پنل و جدول سبز شده‌اند](docs/screenshots/home.webp)](docs/screenshots/home.webp)
+
+</div>
+
+باند شبیه‌سازی اتاق کنترل یک فرودگاه جزیره‌ای است. هواپیماها روی نقشه می‌نشینند، پارک می‌کنند و دوباره بلند می‌شوند. معمولاً جای همه خالی است، تا وقتی مه بیاید و یکی از دو باند بسته شود. آن‌وقت بعضی هواپیماها دیر می‌روند و جای هواپیمای بعدی پر می‌ماند. شما برایش جای دیگری پیدا می‌کنید و همان لحظه می‌بینید تأخیر کل فرودگاه چقدر کم شد.
+
+> تصاویر این README از اجرای واقعی برنامه گرفته شده‌اند. فرودگاه، شرکت‌های هواپیمایی و پروازها خیالی‌اند و به دادهٔ زندهٔ هیچ فرودگاهی وصل نیستند. این پروژه یک دموی فرانت‌اند است و سرور ندارد.
+
+| فرودگاه | روز | تصمیم | زبان |
+| :---: | :---: | :---: | :---: |
+| **۲۲ گیت** و **۲ باند** روی یک جزیره | **۲۶۶ هواپیما** از ۰۵:۳۰ تا نیمه‌شب، با عقب و جلو بردن زمان | هر پیشنهاد **یک بار شبیه‌سازی** می‌شود، بعد نشان داده می‌شود | فارسی و انگلیسی، راست‌چین و چپ‌چین |
+
+<a id="gallery"></a>
+## نمایش تصویری پروژه
+
+برای دیدن جزئیات روی تصویرها کلیک کنید.
+
+### صفحه در یک نگاه
+
+[![حالت عادی باند: نقشهٔ فرودگاه، پنل کناری، نوار روز و جدول گیت‌ها](docs/screenshots/calm.webp)](docs/screenshots/calm.webp)
+
+- **نقشه، بالا:** هواپیماهای در حال حرکت برچسب دارند. «B7 استانبول» از استانبول آمده و به گیت B7 می‌رود.
+- **پنل، کنار نقشه:** می‌گوید الان کاری دارید یا نه، و اگر دارید از کجا شروع کنید.
+- **نوار روز، وسط:** بلندی نوار تعداد گیت‌های پر را نشان می‌دهد. با کشیدنش گذشته یا پیش‌بینی را می‌بینید.
+- **جدول گیت‌ها، پایین:** هر ردیف یک جای پارک (گیت) است و هر نوار یک هواپیما. «وین → ورشو» یعنی از وین می‌آید، اینجا پارک می‌کند و به ورشو می‌رود.
+
+| رنگ نوار | معنا |
 | --- | --- |
-| `npm run dev` | Development server |
-| `npm run build` then `npm start` | Production server |
-| `npm run export` | Static site in `out/`, ready for any host |
-| `npm run export -- /apps/baand` | The same, for a sub path such as Macfolio's `/apps/baand` |
-| `npm test` | Simulation tests (needs Node.js 22.6 or newer) |
-| `npm run typecheck` | TypeScript check |
+| سفید | هنوز نرسیده |
+| سفید با خط زرد | الان پارک کرده |
+| خاکستری | رفته |
+| راه‌راه نارنجی | دیرتر از برنامه می‌رود |
+| راه‌راه قرمز | جایش پر است و باید منتظر بماند |
 
-No API keys, no server and no network calls while it runs.
+<a id="fog"></a>
+### یک بعدازظهر مه‌آلود، قدم‌به‌قدم
 
-## How it works
+ساعت ۱۶:۴۰ است و همه جا دارند. دکمهٔ «مه بیاور» باند شمالی را ۹۰ دقیقه می‌بندد.
 
-- **The day is a function.** `simulate(day, log, now)` plays all flights from 05:30 to midnight in a few
-  milliseconds. The log holds everything a person did, with the minute it was done. Replay, undo and "what if"
-  questions are the same function with a different log, so nothing is recorded frame by frame.
-- **Conflicts come from the simulation.** Runway spacing, pushback, one-way taxi lanes, the departure queue and
-  the holding bay all take time. When fog closes a runway, delays spread from there by themselves.
-- **Suggestions are tried out.** Every option in the side panel is one more run of the simulation, compared with
-  the plan you have now.
-- **Every aircraft is only passing through.** It comes from one city, stops here, goes on to another and flies home at
-  the end. The interface calls it by the city it comes from.
-- **Good spots are green everywhere.** Select an aircraft that has to wait and the free gates light up in the side panel,
-  on the map and in the gate plan. All three can be used to move it.
-- **Movement is a function too.** `pose(outcome, track, minute)` returns the place, heading, height and nose angle
-  of an aircraft at any minute, forwards or backwards.
-- **Pictures are rendered, movement is drawn.** The airport is five renders of one 3D scene (dawn, day, evening,
-  dusk, night) that cross-fade. Aircraft, bridges and trucks are sprite sheets from the same scene, drawn on a
-  plain canvas with the airline colour added in the browser.
+**۱. مشکل‌ها پیدا می‌شوند.** پنل، هواپیماهای بی‌جا را به ترتیب ساعت رسیدن فهرست می‌کند و می‌گوید هر کدام چند دقیقه معطل می‌شود.
 
-## Where things are
+[![شش هواپیما بعد از آمدن مه جا ندارند و در پنل فهرست شده‌اند](docs/screenshots/problems.webp)](docs/screenshots/problems.webp)
 
-```
-src/lib/airport.ts         the airport in numbers, shared with the 3D scene
-src/lib/sim/schedule.ts    airlines, cities and the flight day
-src/lib/sim/engine.ts      the simulation
-src/lib/sim/advise.ts      other gates and the suggested plan
-src/lib/sim/motion.ts      where every aircraft is at any minute
-src/lib/sim/sim.test.ts    one aircraft per gate, runway spacing, nobody touches, the past never changes
-src/lib/map/               camera, sprites, light, fog and ground vehicles
-src/lib/store.ts           clock, log and selection
-src/lib/i18n.ts            all text in English and Persian
-src/components/            interface
-src/components/Guide.tsx   first-visit card, help and the practice round
-public/media/              renders
-tools/render/              the Blender scene that made every image
-```
+**۲. یک هواپیما را انتخاب می‌کنید.** در تصویر بالای صفحه، هواپیمای رم باید در B9 پارک کند، ولی هواپیمای تهران هنوز آنجاست و ۶۴ دقیقه معطلش می‌کند. جاهای مناسب هم‌زمان در پنل، روی نقشه و در جدول سبز می‌شوند و از هر سه می‌شود انتخاب کرد. بهترینشان A9 است که کل تأخیرها را ۱۶۰ دقیقه کم می‌کند.
 
-To change the traffic edit `src/lib/sim/schedule.ts`. To change the rules edit the constants at the top of
-`src/lib/sim/engine.ts`.
+**۳. یا نوارش را می‌کشید.** نوار را به ردیف دیگری ببرید تا همان‌جا بگوید خالی است یا نه و مسیر تازه روی نقشه کشیده شود.
 
-## Keyboard
+[![کشیدن نوار هواپیمای رم به ردیف A9 و مسیر تازه روی نقشه](docs/screenshots/drag.webp)](docs/screenshots/drag.webp)
 
-Space plays or pauses, arrows pick a flight and move it to the next free gate, `F` sends fog, `P` suggests a plan,
-`Ctrl Z` takes back the last move, `L` returns to live. The full list is behind the question mark in the header,
-together with a practice round that walks through one foggy afternoon.
+**۴. یا از برنامه پیشنهاد می‌گیرید.** «برای همه پیشنهاد بده» از نزدیک‌ترین مشکل شروع می‌کند و هر بار مؤثرترین جابه‌جایی را نگه می‌دارد. اینجا با جابه‌جا کردن دو هواپیما، شش مشکل به سه می‌رسد و ۲۵۱ دقیقه تأخیر کم می‌شود. هر تصمیم با یک دکمه برمی‌گردد.
 
-## The renders
+| پیشنهاد، پیش از انجام | بعد از انجام |
+| :---: | :---: |
+| [![پیشنهاد جابه‌جایی دو هواپیما با جای تازه‌شان در جدول](docs/screenshots/plan.webp)](docs/screenshots/plan.webp) | [![سه مشکل باقی مانده و دکمهٔ برگردان پایین نقشه دیده می‌شود](docs/screenshots/applied.webp)](docs/screenshots/applied.webp) |
 
-`tools/render` needs Python 3.13 with `bpy`, `opencv-python-headless`, `cairocffi` and `numpy`:
+### هر هواپیما فقط از اینجا رد می‌شود
+
+[![نقشهٔ نزدیک و کارت هواپیمای دوحه با چهار ایستگاه سفرش](docs/screenshots/plane.webp)](docs/screenshots/plane.webp)
+
+هواپیما از شهر خودش می‌آید، در فرودگاه مروارید پارک می‌کند، به شهر دیگری می‌رود و آخرش به خانه برمی‌گردد. کارت هر هواپیما این سفر را با ساعت برنامه و ساعت واقعی، تعداد مسافر و کارهای آماده شدن برای پرواز بعدی نشان می‌دهد.
+
+| کارت گیت | عقب بردن زمان |
+| :---: | :---: |
+| [![کارت گیت B4 با هواپیمای الان و بعدی و دکمهٔ بستن](docs/screenshots/gate.webp)](docs/screenshots/gate.webp) | [![فرودگاه در ساعت ۰۹:۲۵ و دکمهٔ برگشت به الان](docs/screenshots/past.webp)](docs/screenshots/past.webp) |
+| چه کسی آنجاست، بعدی کی می‌رسد و بستن گیت برای یک ساعت | گذشته را همان‌طور که بود می‌بینید؛ بعد از «الان»، پیش‌بینی است |
+
+<a id="day"></a>
+### یک روز کامل روی نقشه
+
+پنج رندر از یک صحنهٔ سه‌بعدی با ساعت روز در هم محو می‌شوند. سایهٔ هواپیماها هم با نور همان ساعت می‌چرخد.
+
+| صبح زود · ۰۶:۵۰ | ظهر · ۱۲:۰۰ | عصر · ۱۶:۵۰ |
+| :---: | :---: | :---: |
+| [![فرودگاه در نور صبح زود با سایه‌های بلند](docs/screenshots/light-dawn.webp)](docs/screenshots/light-dawn.webp) | [![فرودگاه در نور ظهر](docs/screenshots/light-day.webp)](docs/screenshots/light-day.webp) | [![فرودگاه در نور طلایی عصر](docs/screenshots/light-gold.webp)](docs/screenshots/light-gold.webp) |
+| **غروب · ۱۸:۴۱** | **شب · ۲۱:۳۰** | |
+| [![فرودگاه در غروب با چراغ‌های روشن باند](docs/screenshots/light-dusk.webp)](docs/screenshots/light-dusk.webp) | [![فرودگاه در شب با نورافکن‌های ترمینال](docs/screenshots/light-night.webp)](docs/screenshots/light-night.webp) | |
+
+### بار اول، برنامه خودش یاد می‌دهد
+
+| کارت شروع | تمرین قدم‌به‌قدم |
+| :---: | :---: |
+| [![کارت شروع با سه تصویر دربارهٔ نوار، قرمزی و جابه‌جایی](docs/screenshots/intro.webp)](docs/screenshots/intro.webp) | [![تمرین در قدم چهارم، انتخاب یک جای دیگر](docs/screenshots/practice.webp)](docs/screenshots/practice.webp) |
+| سه تصویر، کل ماجرا را توضیح می‌دهند | شش قدم روی همان صفحهٔ واقعی، از خواندن جدول تا حل مشکل |
+
+### تجربهٔ موبایل
+
+| حالت عادی | مشکل‌ها | انتخاب جا | پیشنهاد |
+| :---: | :---: | :---: | :---: |
+| [<img src="docs/screenshots/mobile-home.webp" alt="باند در گوشی، همهٔ هواپیماها جا دارند" width="190" />](docs/screenshots/mobile-home.webp) | [<img src="docs/screenshots/mobile-problem.webp" alt="فهرست مشکل‌ها در گوشی" width="190" />](docs/screenshots/mobile-problem.webp) | [<img src="docs/screenshots/mobile-choose.webp" alt="انتخاب جای تازه برای هواپیمای مادرید در گوشی" width="190" />](docs/screenshots/mobile-choose.webp) | [<img src="docs/screenshots/mobile-plan.webp" alt="پیشنهاد جابه‌جایی در گوشی" width="190" />](docs/screenshots/mobile-plan.webp) |
+
+<details>
+<summary>نسخهٔ انگلیسی، چپ‌چین</summary>
+<br />
+
+[![همان صحنه در نسخهٔ انگلیسی با پنل سمت راست](docs/screenshots/home-en.webp)](docs/screenshots/home-en.webp)
+
+</details>
+
+<a id="airport"></a>
+## فرودگاه مروارید
+
+| | ردیف A | ردیف B | ردیف C |
+| --- | --- | --- | --- |
+| گیت | A1 تا A9 | B1 تا B9 | C1 تا C4 |
+| جای هواپیمای بزرگ | A3، A6، A9 | B1، B4، B8 | ندارد |
+| سوار شدن | از پل | از پل | بدون پل |
+
+| شرکت خیالی | کد |
+| --- | --- |
+| سرو ایر | SRV |
+| نوردا | NDA |
+| کسترل | KSL |
+| اوریول | ORL |
+| هالسیون | HLN |
+| میرا | MRA |
+
+پروازها بین ۳۰ شهر واقعی‌اند؛ از تهران، شیراز و مسقط تا توکیو و تورنتو. برنامهٔ روز با یک عدد ثابت ساخته می‌شود، پس همه همان روز را می‌بینند.
+
+### قاعده‌های شبیه‌سازی
+
+| قاعده | مقدار |
+| --- | --- |
+| کوتاه‌ترین توقف | ۳۴ دقیقه برای هواپیمای کوچک، ۶۰ دقیقه برای بزرگ |
+| باندها در حالت عادی | فرود روی باند شمالی، پرواز از باند جنوبی |
+| فاصلهٔ دو فرود روی یک باند | ۲٫۱ دقیقه |
+| فاصلهٔ دو پرواز از یک باند | ۱٫۴۵ دقیقه |
+| در مه | همه از باند جنوبی استفاده می‌کنند و فاصله‌ها ۲٫۵ برابر می‌شود |
+| طول مه | ۹۰ دقیقه، مگر اینکه زودتر ببریدش |
+| هواپیمایی که جایش پر است | در یکی از ۵ جای انتظار می‌ایستد |
+| جابه‌جایی | تا وقتی هواپیما به طرف گیت راه نیفتاده |
+
+<a id="features"></a>
+## امکانات اصلی
+
+| بخش | امکانات |
+| --- | --- |
+| نقشه | حرکت پیوستهٔ هواپیماها، پل‌ها و خودروها، بزرگ‌نمایی و جابه‌جایی، نمایش مسیر، انتخاب گیت سبز روی خود نقشه |
+| جدول گیت‌ها | کشیدن نوار بین ردیف‌ها، بزرگ‌نمایی زمان، کم‌رنگ شدن هواپیماهای نامربوط هنگام انتخاب |
+| پنل | دلیل هر مشکل به زبان ساده، گزینه‌ها با زمان انتظار و اثرشان روی کل فرودگاه، رفتن به مشکل بعدی |
+| پیشنهاد | حل چند مشکل با هم با تعداد کمی جابه‌جایی و نمایش نتیجه پیش از انجام |
+| زمان | چهار سرعت ۱، ۱۲، ۳۰ و ۶۰ برابر، دیدن گذشته و پیش‌بینی، برگشت به الان |
+| اتفاق‌ها | مه، بستن یک گیت برای یک ساعت و پروازهایی که از مبدأ دیر می‌رسند |
+| برگرداندن | هر بار دقیقاً آخرین کار، حتی اگر چند هواپیما را با هم جابه‌جا کرده باشد |
+| آمار | درصد سر وقت، تعداد مشکل، هواپیماهای روی زمین و دقیقه‌های تأخیر کم‌شده |
+| آموزش | کارت شروع، راهنما و تمرین شش‌قدمی |
+| زبان | فارسی و انگلیسی با رقم‌ها و جهت همان زبان |
+
+### صفحه‌کلید
+
+| کلید | کار |
+| --- | --- |
+| <kbd>Space</kbd> | ادامه یا توقف |
+| <kbd>←</kbd> <kbd>→</kbd> | هواپیمای قبلی یا بعدی |
+| <kbd>↑</kbd> <kbd>↓</kbd> | بردن هواپیمای انتخاب‌شده به جای خالی بعدی |
+| <kbd>F</kbd> | آوردن یا بردن مه |
+| <kbd>P</kbd> | گرفتن پیشنهاد |
+| <kbd>Ctrl</kbd> <kbd>Z</kbd> | برگرداندن آخرین کار |
+| <kbd>L</kbd> | برگشت به الان |
+| <kbd>+</kbd> <kbd>−</kbd> | بزرگ‌نمایی نقشه |
+| <kbd>Esc</kbd> | بستن انتخاب |
+
+<a id="getting-started"></a>
+## شروع سریع
+
+پیش‌نیاز: **Node.js 20.9 یا جدیدتر**. آزمون‌ها نسخهٔ 22.6 یا جدیدتر می‌خواهند.
 
 ```bash
-cd tools/render
-python geo.py && python ground.py        # numbers and painted ground
-python scene.py gold night day dusk dawn # the airport, once per hour of light
-python scene.py night hard && python blend.py  # soft floodlights for dusk and night
-python sprites.py planes                 # aircraft, shadows, colour masks
-python sprites.py bits                   # bridges and trucks
-python convert.py                        # WebP files in public/media
+git clone https://github.com/hamidshaikhy/baand-airport.git
+cd baand-airport
+npm install
+npm run dev
 ```
 
-## Browser storage
+برنامه روی [localhost:3000](http://localhost:3000) باز می‌شود. بک‌اند، پایگاه داده و کلید API لازم ندارد و فونت‌ها هم از خود پروژه بارگذاری می‌شوند.
 
-The chosen language is kept under `baand-lang`, and `baand-seen` remembers that the first-visit card was shown.
+| دستور | کار |
+| --- | --- |
+| `npm run dev` | اجرای سرور توسعه |
+| `npm run build` و بعد `npm start` | ساخت و اجرای نسخهٔ نهایی |
+| `npm run export` | خروجی استاتیک در `out/` برای هر میزبان |
+| `npm run export -- /apps/baand` | همان خروجی برای یک زیرمسیر |
+| `npm test` | آزمون‌های شبیه‌سازی |
+| `npm run typecheck` | بررسی تایپ‌ها |
+
+در ویندوز، دستور زیرمسیر را در PowerShell یا CMD بزنید؛ Git Bash مسیر `/apps/baand` را تغییر می‌دهد.
+
+<a id="architecture"></a>
+## معماری و فناوری‌ها
+
+```mermaid
+flowchart LR
+    Airport["airport.ts · فرودگاه با عدد"] --> Schedule["schedule.ts · ۲۶۶ هواپیمای روز"]
+    Airport --> Blender["tools/render · صحنهٔ Blender"]
+    Schedule --> Engine["engine.ts · شبیه‌سازی کل روز"]
+    Log["store.ts · کارهای شما و ساعت"] --> Engine
+    Engine --> Advise["advise.ts · گزینه‌ها و پیشنهاد"]
+    Engine --> Motion["motion.ts · جای هر هواپیما در هر دقیقه"]
+    Engine --> Board["Board · جدول گیت‌ها"]
+    Advise --> Panel["Panel · پنل کناری"]
+    Motion --> Map["map/view.ts · نقشه روی Canvas"]
+    Blender -->|"WebP"| Map
+    Panel --> Log
+    Board --> Log
+    Map --> Log
+```
+
+| لایه | فناوری |
+| --- | --- |
+| رابط و مسیریابی | فریم‌ورک Next.js 16 با App Router، همراه React 19 و TypeScript |
+| وضعیت | کتابخانهٔ Zustand |
+| نقشه | ترسیم با Canvas 2D، بدون کتابخانهٔ نقشه یا موتور بازی |
+| استایل | استایل سادهٔ CSS با متغیرها، بدون کتابخانهٔ UI |
+| فونت | دو خانوادهٔ Vazirmatn و B612 |
+| تصویرها | صحنهٔ Blender با Python، خروجی WebP |
+
+### نکته‌های فنی
+
+- **روز یک تابع است:** `simulate(day, log, now)` همهٔ روز را در چند میلی‌ثانیه اجرا می‌کند. فهرست `log` فقط کارهای شما را با ساعتشان نگه می‌دارد، پس دیدن گذشته، برگرداندن و «اگر این کار را بکنم چه؟» همان تابع با یک فهرست دیگر است.
+- **تأخیر نوشته نشده، ساخته می‌شود:** فاصلهٔ باندها، عقب رفتن از گیت، مسیرهای یک‌طرفه و صف پرواز همه زمان می‌برند. وقتی مه یک باند را می‌بندد، تأخیر خودش از آنجا پخش می‌شود.
+- **پیشنهادها حدس نیستند:** هر گزینه یک بار با شبیه‌سازی امتحان و با وضعیت فعلی مقایسه می‌شود.
+- **حرکت هم تابع است:** `pose()` برای هر دقیقه جا، جهت و ارتفاع هواپیما را می‌دهد، برای همین زمان به عقب هم روان حرکت می‌کند.
+- **رنگ شرکت‌ها در مرورگر اضافه می‌شود:** از هر اندازهٔ هواپیما یک مجموعه تصویر هست و رنگ شرکت با یک ماسک روی آن می‌نشیند.
+
+```text
+src/
+  app/[lang]/            صفحهٔ فارسی و انگلیسی
+  app/globals.css        رنگ‌ها، چیدمان و اندازه‌های صفحه
+  components/            نقشه، جدول، پنل، نوار روز، راهنما و تمرین
+  lib/airport.ts         فرودگاه به شکل عدد، مشترک با صحنهٔ سه‌بعدی
+  lib/sim/schedule.ts    شرکت‌ها، شهرها و برنامهٔ روز
+  lib/sim/engine.ts      شبیه‌سازی
+  lib/sim/advise.ts      گزینه‌های هر هواپیما و پیشنهاد کلی
+  lib/sim/motion.ts      جای هر هواپیما در هر دقیقه
+  lib/map/               دوربین، تصویرها، نور، مه و خودروها
+  lib/store.ts           ساعت، کارهای انجام‌شده و انتخاب
+  lib/i18n.ts            همهٔ متن‌ها در دو زبان
+public/media/            رندرهای فرودگاه و هواپیماها
+tools/render/            صحنهٔ Blender که تصویرها را ساخته
+docs/screenshots/        تصاویر همین صفحه
+```
+
+برای تغییر ترافیک، [src/lib/sim/schedule.ts](src/lib/sim/schedule.ts)، برای تغییر قاعده‌ها، عددهای بالای [src/lib/sim/engine.ts](src/lib/sim/engine.ts) و برای تغییر متن‌ها، [src/lib/i18n.ts](src/lib/i18n.ts) را ویرایش کنید.
+
+### آزمون‌ها
+
+`npm test` شانزده آزمون دارد. چهار بررسی اصلی در سه حالت اجرا می‌شوند: روز عادی، مه، و مه همراه دو گیت بسته.
+
+- در هر گیت هم‌زمان فقط یک هواپیماست.
+- هر هواپیما در گیتی به اندازهٔ خودش است و توقفش از حداقل کوتاه‌تر نمی‌شود.
+- فاصلهٔ پروازها روی هر باند رعایت می‌شود.
+- هواپیماها روی زمین به هم نمی‌خورند.
+
+چهار آزمون دیگر بررسی می‌کنند که مقصد هیچ هواپیمایی همان شهر مبدأ نباشد، نتیجه با ورودی یکسان همیشه یکسان بماند، تصمیم تازه گذشته را عوض نکند و پیشنهاد همان نتیجه‌ای را بدهد که وعده داده است.
+
+### تصویرها از کجا آمده‌اند
+
+نقشه، هواپیماها، سایه‌ها، پل‌ها و خودروها همه از صحنهٔ Blender در [tools/render](tools/render) آمده‌اند. جای گیت‌ها و مسیرها در صحنه و برنامه یکی است، چون هر دو از یک هندسه ساخته شده‌اند. دستور ساخت دوباره‌شان در [README انگلیسی](README.en.md#the-renders) آمده است.
+
+### ذخیره در مرورگر
+
+فقط زبان انتخابی (`baand-lang`) و دیده شدن کارت شروع (`baand-seen`) در مرورگر خودتان می‌ماند. با باز کردن دوبارهٔ صفحه، روز از ساعت ۱۶:۴۰ شروع می‌شود.
+
+## ساختهٔ
+
+[حمید شیخی](https://hamidshaikhy.vercel.app/) · [GitHub](https://github.com/hamidshaikhy) · [LinkedIn](https://www.linkedin.com/in/hamid-shaikhy/)
